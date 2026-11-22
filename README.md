@@ -1,5 +1,7 @@
 # Local 3D Studio
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24448765.svg)](https://doi.org/10.5281/zenodo.24448765)
+
 Local 3D reconstruction from clothed photos. Generate a vertex-colored GLB from a photo you can use, inspect it in a browser, and run a synthetic benchmark that tests when shading supports a claim about surface geometry.
 
 [View the real-person demo](#real-person-demo) · [Run the CPU benchmark](#run-the-cpu-benchmark) · [Reconstruct a photo](docs/photo-reconstruction.md) · [Contribute](CONTRIBUTING.md)
