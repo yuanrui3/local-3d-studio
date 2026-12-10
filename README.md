@@ -8,13 +8,15 @@ Local 3D reconstruction from clothed photos. Generate a vertex-colored GLB from 
 
 ## Real-person demo
 
-**Four full-body photos, two held cameras.** Compare the SUMediPose reconstruction with synchronized front and side photographs from cameras 80.8° apart. The CWI flight-attendant example shows how well the same four-view method recovers a clothed silhouette, jacket trim and hands behind the back.
+**Four full-body photos, two held cameras.** Compare the SUMediPose reconstruction with synchronized front and side photographs from cameras 80.8° apart. In the CWI flight-attendant capture, the fit preserves the cap and gold lapels. The side photograph shows where it places one hand too low. Turn on the fit outline to inspect either reconstruction against its photographs.
 
 [![SUMediPose held front and side photographs alongside their four-view reconstructions](docs/four-view-demo/sumedipose/comparison.jpg)](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/)
 
 [Open the demo and rotate both reconstructions](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/) · [CWI clothing comparison](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/#cwisxr) · [Capture and model credits](docs/four-view-demo/README.md)
 
-Photographs by Schreuder, Bergh, Steyn and Theart (SUMediPose), and Reimat et al. (CWIPC-SXR). The capture photographs and our research adaptations use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). These four-view results use LHM++ with SMPL-X and FLAME.
+These turntables show 72 views of each fixed pose from our four-view LHM++ research pipeline using SMPL-X and FLAME. The reconstruction instructions below cover the single-photo mesh workflow.
+
+Photographs by Schreuder, Bergh, Steyn and Theart (SUMediPose), and Reimat et al. (CWIPC-SXR). The capture photographs and our research adaptations use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 The [HSRD four-camera and 108-camera comparison](https://yuanrui3.github.io/local-3d-studio/docs/hsrd-demo/) and the [original single-photo example](docs/real-person-demo.md) are also available.
 
