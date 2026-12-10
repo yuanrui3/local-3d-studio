@@ -8,13 +8,21 @@ Local 3D reconstruction from clothed photos. Generate a vertex-colored GLB from 
 
 ## Real-person demo
 
-![A licensed photo of a clothed adult beside two renders of the reconstructed mesh separated by a 90-degree rotation](docs/assets/real-person-demo.jpg)
+**4 photos with LHM++ and 108 photos with photogrammetry**
 
-The local pipeline reconstructed this mesh from one photograph. The rotated view shows how the model estimates surfaces the photo only partly shows.
+![The held front photograph next to both reconstructed fits](docs/hsrd-demo/four-and-108-front.jpg)
 
-[Open the 3D demo](https://yuanrui3.github.io/local-3d-studio/viewer.html?model=docs/assets/real-person-demo.glb) · [Download the GLB](docs/assets/real-person-demo.glb) · [Photo credit, license, and reproduction steps](docs/real-person-demo.md)
+![The held side photograph next to both reconstructed fits](docs/hsrd-demo/four-and-108-side.jpg)
 
-To use the viewer locally, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open the [local demo viewer](http://127.0.0.1:8000/viewer.html?model=docs/assets/real-person-demo.glb). The included GLB needs no checkpoints.
+[See the four LHM++ input photographs](docs/hsrd-demo/four-input-photos.jpg)
+
+We ran the DanceNet3D four-view LHM++ method on four HSRD-100 photos and compared it with photogrammetry from 108 cameras. The same front and side photographs were excluded from both fits. Four views recover the sweater and headband, but the phone is missing and the profile and elbow are displaced. The 108-camera fit resolves the knit and follows both outlines more closely.
+
+[Open the interactive demo](https://yuanrui3.github.io/local-3d-studio/) · [Download the 108-camera mesh](docs/hsrd-demo/hsrd-0102-019.glb) · [Capture, credits and fit details](docs/hsrd-demo/CREDITS.md)
+
+The four-view image is a rendered research result made with LHM++ (Qiu et al.), SMPL-X (Pavlakos et al., CVPR 2019), and FLAME (Li et al., SIGGRAPH Asia 2017). The downloadable mesh is the separate 108-camera photogrammetry reconstruction. [LHM++](https://lingtengqiu.github.io/LHM%2B%2B/) · [Checkpoint terms](https://github.com/aigc3d/LHM-plusplus/blob/906b5d9fb967ab42efb92f6fa55bf22cac86b653/LICENSE_WEIGHT) · [SMPL-X](https://smpl-x.is.tuebingen.mpg.de/) · [FLAME](https://flame.is.tuebingen.mpg.de/)
+
+Digital Reality Lab released this [HSRD-100 capture](https://huggingface.co/datasets/digitalrealitylab/HSRD-100) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [original single-photo example](docs/real-person-demo.md) is also available.
 
 ## Run the CPU benchmark
 
@@ -55,4 +63,4 @@ Reproducible setup reports, CPU-friendly fixtures, and improvements to camera, m
 
 ## License
 
-The project’s original code and documentation are available under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) cover upstream code, weights, and the bundled viewer. The [real-person demo](docs/real-person-demo.md) documents its photo and mesh terms separately. Bring photos you have permission to use and download optional models under their upstream terms.
+The project’s original code and documentation are available under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) cover upstream code, weights, and the bundled viewer. The [HSRD-100 demo](docs/hsrd-demo/CREDITS.md) documents its photo and mesh terms separately. Bring photos you have permission to use and download optional models under their upstream terms.

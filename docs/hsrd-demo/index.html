@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSRD-100 · Photographs and 3D reconstruction</title>
+<style>
+:root{font:16px/1.48 Inter,"Segoe UI",sans-serif;color:#1a3036;background:#f6f8f6}*{box-sizing:border-box}body{margin:0}main{max-width:1130px;margin:0 auto;padding:clamp(15px,3.6vw,46px)}
+h1{font-size:clamp(1.85rem,4.5vw,3.25rem);line-height:1.1;letter-spacing:-.045em;margin:0 0 .65rem}h2{font-size:clamp(.98rem,2.2vw,1.4rem);margin:0 0 8px}p{margin:.35rem 0;color:#405760}
+.bar{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;margin:18px 0}.choices{display:flex;flex-wrap:wrap;gap:5px}button{font:inherit;color:#204641;background:white;border:1px solid #718f88;padding:6px 11px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{color:white;background:#19615c;border-color:#19615c}button:disabled{opacity:.5;cursor:default}button:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #b66324;outline-offset:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px)}figure{margin:0;min-width:0}.frame{position:relative;background:white;border:1px solid #cbd8d4;width:100%;aspect-ratio:var(--ratio,2/3);overflow:hidden}
+.frame img,.frame canvas{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}canvas{touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+[hidden]{display:none!important}.footer{border-top:1px solid #cad5d0;margin-top:17px;padding-top:14px;font-size:.88rem}a{color:#145f59}.hint{font-size:.92rem}#right-label{margin-left:2px}
+</style><main>
+<header><h1>4 photos with LHM++ and 108 photos with photogrammetry</h1><p>We ran the DanceNet3D four-view LHM++ method on four HSRD-100 photos and compared it with photogrammetry from 108 cameras. The same front and side photographs were excluded from both fits. Four views recover the sweater and headband, but the phone is missing and the profile and elbow are displaced. The 108-camera fit resolves the knit and follows both outlines more closely.</p><p><a href="#inspect">Jump to the interactive 108-camera mesh</a></p></header><figure style="margin:18px 0"><a href="four-and-108-front.jpg"><img src="four-and-108-front.jpg" style="width:100%;height:auto" alt="Front photograph beside the four-view and 108-camera reconstructions"></a></figure><figure style="margin:18px 0"><a href="four-and-108-side.jpg"><img src="four-and-108-side.jpg" style="width:100%;height:auto" alt="Side photograph beside the four-view and 108-camera reconstructions"></a></figure><p style="margin:12px 0 24px"><a href="four-input-photos.jpg">See the four LHM++ input photographs</a></p><h2 id="inspect">Inspect the 108-camera mesh</h2>
+<div class="bar"><strong>Photograph</strong><div class="choices" id="shots"><button data-camera="A04" aria-pressed="true">Front</button><button data-camera="B06" aria-pressed="false">Side</button><button data-camera="A15" aria-pressed="false">Front shoes</button><button data-camera="B14" aria-pressed="false">Side shoes</button></div></div>
+<section class="pair"><figure><h2 id="left-label">Photograph · Camera A04</h2><div class="frame"><img id="photo" alt="Original camera photograph"></div></figure>
+<figure><h2 id="right-label">3D render · Camera A04</h2><div class="frame"><img id="backup" alt="Render from the matching camera"><canvas id="model" tabindex="0" aria-label="3D reconstruction. Drag or use the arrow keys to rotate the whole body." hidden></canvas></div></figure></section>
+<div class="bar"><button id="match" aria-pressed="true">Match photograph</button><button id="orbit" aria-pressed="false">Rotate full body</button><span class="hint" id="status" aria-live="polite">Loading the 108-camera mesh…</span></div>
+<p class="hint"><a href="texture-detail.jpg">Inspect face and fabric crops</a> · <a href="whole-body.jpg">Full-body renders</a></p>
+<div class="footer"><p>The four-view image is a rendered research result made with LHM++ (Qiu et al.), SMPL-X (Pavlakos et al., CVPR 2019), and FLAME (Li et al., SIGGRAPH Asia 2017). The downloadable mesh is the separate 108-camera photogrammetry reconstruction.</p>Photographs by Digital Reality Lab, 2025. The project reconstructed and colored the mesh from the released cameras, masks and photographs.
+<a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100 source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="hsrd-0102-019.glb" download>Download the 3D mesh</a> · <a href="https://github.com/yuanrui3/local-3d-studio/blob/main/docs/hsrd-demo/CREDITS.md">Credits and fit details</a></div>
+</main><script>
+const shots={"A04":{"label":"Front upper body","photo":"A04-photo.jpg","render":"A04-render.jpg","ratio":"693/1040","orient":8,"rotation":[-0.03738809640596769,0.9930093399611912,0.11195794298296627,0.993203869292946,0.0492831827870386,-0.105438332289073,-0.1102188925214718,0.10725492363625316,-0.9881033230827241],"shift":[-1.3170150005528054,-0.12979303159673208,2.5885082183516035],"intr":[2.5632075989513416,3.8448113984270123,0.4948576227496393,0.49821982480071586],"lens":[0.0109052985954109,0.34293577872007,-0.402354544591578],"yaw":-0.0863952594145654,"radius2":0.9858799698326178},"B06":{"label":"Side upper body","photo":"B06-photo.jpg","render":"B06-render.jpg","ratio":"693/1040","orient":6,"rotation":[0.13596617591673757,-0.07585422266515941,-0.9878053127567417,-0.988708989507409,0.0530045282028818,-0.140160814984888,0.06298994422776523,0.9957091226326371,-0.06779092883512283],"shift":[1.2703890163216798,0.0006462650697366881,2.5418080362002184],"intr":[2.5677001061462974,3.851550159219446,0.5007098226989938,0.5054910273754555],"lens":[0.0200368208201523,-1.9500659085764,41.5240183085033],"yaw":1.5316199809437347,"radius2":10000.0},"A15":{"label":"Front shoes","photo":"A15-photo.jpg","render":"A15-render.jpg","ratio":"1040/693","orient":1,"rotation":[0.9953341150394531,0.0032747620121994082,0.09643275051761671,0.0103547121273958,-0.997277456228492,-0.0730099666839194,0.09593111786791601,0.0736678439496617,-0.9926581835619052],"shift":[-0.11641408119306015,0.21619017429584486,2.4689148142497923],"intr":[2.568661385613947,3.8529920784209204,0.49694803540252364,0.5015538802704917],"lens":[0.00977281265433146,0.249477643301606,-23.107082748837],"yaw":-0.05021115613097625,"radius2":0.18647577663076564},"B14":{"label":"Side shoes","photo":"B14-photo.jpg","render":"B14-render.jpg","ratio":"1040/693","orient":1,"rotation":[0.043164196672056065,0.052562163997311145,-0.9976843544135475,-0.0243640284932614,-0.998262702222313,-0.0536467283940483,-0.9987708677375585,0.026623227973425756,-0.04180858154780391],"shift":[0.09771427148190875,0.23636992796226183,2.3490025879739256],"intr":[2.5653949336256385,3.848092400438458,0.5047829611923603,0.4909567367006343],"lens":[0.106344681798127,-9.60012456599282,294.482564906477],"yaw":1.4895334277405348,"radius2":10000.0}};
+const canvas=document.getElementById('model'),backup=document.getElementById('backup'),photo=document.getElementById('photo'),statusText=document.getElementById('status'),match=document.getElementById('match'),orbit=document.getElementById('orbit');
+const shotButtons=Array.from(document.querySelectorAll('[data-camera]'));
+let gl,program,current='A04',mode='match',heading=0,elevation=.10,radius=2.65,drag,loaded=false,count,uni={};
+const target=[0,0.8451088376045227,0];
+function refresh(){
+  const shot=shots[current],matching=mode==='match';
+  shotButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.camera===current)));
+  match.setAttribute('aria-pressed',String(matching));orbit.setAttribute('aria-pressed',String(!matching));
+  document.getElementById('left-label').textContent='Photograph · Camera '+current;
+  document.getElementById('right-label').textContent=matching?'3D render · Camera '+current:'3D render · Whole body';
+  document.querySelector('.pair').style.setProperty('--ratio',shot.ratio);
+  photo.src=shot.photo;backup.src=shot.render;
+  photo.alt=shot.label+' original photograph';backup.alt=shot.label+' exported mesh render';
+  if(loaded){statusText.textContent=matching?'The photograph and mesh use the same camera.':'Drag or use the arrow keys to turn. Use the wheel to zoom.';draw();}
+}
+function toggle(what){
+  mode=what;
+  if(what==='orbit'){heading=shots[current].yaw;elevation=.10;radius=2.65;}
+  refresh();
+}
+shotButtons.forEach(b=>b.addEventListener('click',()=>{current=b.dataset.camera;toggle('match');}));
+match.addEventListener('click',()=>toggle('match'));orbit.addEventListener('click',()=>toggle('orbit'));
+function shader(which,source){
+  const s=gl.createShader(which);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;
+}
+async function init(binary){
+  const dv=new DataView(binary),jslen=dv.getUint32(12,true),offset=28+jslen;
+  const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(binary,20,jslen)));
+  const attr=doc.meshes[0].primitives[0];
+  gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:false});
+  if(!gl)throw Error('WebGL 2 is unavailable');
+  const vs=`#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 pos;layout(location=1) in vec4 color;layout(location=2) in vec2 texCoord;
+  uniform mat3 rot;uniform vec3 shift;uniform vec4 intr;uniform vec3 lens;uniform int orientation;
+  out vec3 clr;out vec3 ray;out vec2 photoUV;
+  void main(){vec3 p=rot*pos+shift;vec2 uv=p.xy/p.z;float r=dot(uv,uv);uv*=1.+r*(lens.x+r*(lens.y+r*lens.z));vec2 xy=(uv*intr.xy+intr.zw)*2.-1.;xy.y=-xy.y;
+  if(orientation==6)xy=vec2(xy.y,-xy.x);else if(orientation==8)xy=vec2(-xy.y,xy.x);else if(orientation==3)xy=-xy;
+  gl_Position=vec4(xy*p.z,1.0125786*p.z-.10062893,p.z);clr=color.rgb;ray=p;photoUV=texCoord;}`;
+  const fs=`#version 300 es
+  precision highp float;in vec3 clr;in vec3 ray;in vec2 photoUV;uniform float radius2;uniform sampler2D albedo;out vec4 outColor;
+  void main(){vec2 q=ray.xy/ray.z;if(dot(q,q)>=radius2)discard;vec3 lin=clr*texture(albedo,photoUV).rgb;vec3 c=mix(12.92*lin,1.055*pow(max(lin,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),lin));outColor=vec4(c,1.);}`;
+  program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+  const bindings=[[attr.attributes.POSITION,gl.ARRAY_BUFFER,0,3,gl.FLOAT,false],[attr.attributes.COLOR_0,gl.ARRAY_BUFFER,1,4,gl.UNSIGNED_SHORT,true],[attr.indices,gl.ELEMENT_ARRAY_BUFFER]];
+  if(attr.attributes.TEXCOORD_0!==undefined)bindings.push([attr.attributes.TEXCOORD_0,gl.ARRAY_BUFFER,2,2,gl.FLOAT,false]);
+  for(const [id,t,loc,components,type,normalized] of bindings){
+    const a=doc.accessors[id],b=doc.bufferViews[a.bufferView],buffer=gl.createBuffer();gl.bindBuffer(t,buffer);
+    gl.bufferData(t,new Uint8Array(binary,offset+b.byteOffset,b.byteLength),gl.STATIC_DRAW);
+    if(t===gl.ARRAY_BUFFER){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,components,type,normalized,0,0);}else count=a.count;
+  }
+  for(const n of ['rot','shift','intr','lens','orientation','radius2'])uni[n]=gl.getUniformLocation(program,n);
+  gl.activeTexture(gl.TEXTURE0);
+  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  if(doc.images?.length){
+    const info=doc.images[0],view=doc.bufferViews[info.bufferView];
+    const blob=new Blob([new Uint8Array(binary,offset+view.byteOffset,view.byteLength)],{type:info.mimeType});
+    const options={imageOrientation:'none',colorSpaceConversion:'none',premultiplyAlpha:'none'};
+    let img=await createImageBitmap(blob,options);
+    const limit=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    if(Math.max(img.width,img.height)>limit){
+      const scale=limit/Math.max(img.width,img.height);
+      const smaller=await createImageBitmap(img,{...options,resizeWidth:Math.round(img.width*scale),resizeHeight:Math.round(img.height*scale),resizeQuality:'high'});
+      img.close();img=smaller;
+    }
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,img);img.close();
+  }else{
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+  }
+  gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(gl.getUniformLocation(program,'albedo'),0);
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(1,1,1,1);loaded=true;canvas.hidden=false;backup.hidden=true;refresh();
+}
+function dot(a,b){return a.reduce((s,v,i)=>s+v*b[i],0);}
+function draw(){
+  if(!loaded)return;
+  const box=canvas.getBoundingClientRect(),scale=Math.min(window.devicePixelRatio||1,1.7);
+  const w=Math.max(2,Math.round(box.width*scale)),h=Math.max(2,Math.round(box.height*scale));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  const s=shots[current];let rot=s.rotation,shift=s.shift,intr=s.intr,lens=s.lens,orient=s.orient;
+  if(mode==='orbit'){
+    const sh=Math.sin(heading),ch=Math.cos(heading),se=Math.sin(elevation),ce=Math.cos(elevation);
+    const eye=[target[0]+radius*sh*ce,target[1]+radius*se,target[2]+radius*ch*ce],r=[ch,0,-sh],d=[sh*se,-ce,ch*se],f=[-sh*ce,-se,-ch*ce];
+    rot=[r[0],d[0],f[0],r[1],d[1],f[1],r[2],d[2],f[2]];
+    shift=[-dot(r,eye),-dot(d,eye),-dot(f,eye)];
+    const fy=1.26;intr=[fy*h/w,fy,.5,.5];lens=[0,0,0];orient=1;
+  }
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix3fv(uni.rot,false,rot);gl.uniform3fv(uni.shift,shift);gl.uniform4fv(uni.intr,intr);gl.uniform3fv(uni.lens,lens);gl.uniform1i(uni.orientation,orient);gl.uniform1f(uni.radius2,mode==='match'?s.radius2:10000);
+  gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+}
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;if(mode==='match')toggle('orbit');drag=[e.clientX,e.clientY,heading,elevation];canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;heading=drag[2]-(e.clientX-drag[0])*.012;elevation=Math.max(-1.35,Math.min(1.35,drag[3]+(e.clientY-drag[1])*.008));draw();});
+canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+canvas.addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();if(mode==='match')toggle('orbit');
+  if(e.key==='ArrowRight')heading+=.13;if(e.key==='ArrowLeft')heading-=.13;
+  if(e.key==='ArrowUp')elevation+=.1;if(e.key==='ArrowDown')elevation-=.1;
+  elevation=Math.max(-1.35,Math.min(1.35,elevation));draw();
+});
+canvas.addEventListener('wheel',e=>{if(mode!=='orbit')return;e.preventDefault();radius=Math.min(5,Math.max(1.2,radius*Math.exp(e.deltaY*.0009)));draw();},{passive:false});
+new ResizeObserver(()=>{if(loaded)draw();}).observe(canvas.parentElement);
+refresh();
+(async()=>{try{const res=await fetch('hsrd-0102-019.glb');if(!res.ok)throw Error(res.statusText);await init(await res.arrayBuffer());}catch(error){statusText.textContent='Showing the saved render. The 3D mesh can be downloaded below.';orbit.disabled=true;console.warn(String(error));}})();
+</script></html>

@@ -55,3 +55,20 @@ Thumbs.db
 # Licensed, attributed real-person demo
 !/docs/assets/real-person-demo.jpg
 !/docs/assets/real-person-demo.glb
+
+# HSRD-100 public demo assets
+!/docs/hsrd-demo/A04-photo.jpg
+!/docs/hsrd-demo/A04-render.jpg
+!/docs/hsrd-demo/A15-photo.jpg
+!/docs/hsrd-demo/A15-render.jpg
+!/docs/hsrd-demo/B06-photo.jpg
+!/docs/hsrd-demo/B06-render.jpg
+!/docs/hsrd-demo/B14-photo.jpg
+!/docs/hsrd-demo/B14-render.jpg
+!/docs/hsrd-demo/four-and-108-front.jpg
+!/docs/hsrd-demo/four-and-108-side.jpg
+!/docs/hsrd-demo/four-input-photos.jpg
+!/docs/hsrd-demo/front-and-side.jpg
+!/docs/hsrd-demo/hsrd-0102-019.glb
+!/docs/hsrd-demo/texture-detail.jpg
+!/docs/hsrd-demo/whole-body.jpg

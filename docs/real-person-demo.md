@@ -18,4 +18,4 @@ python prepare_references.py fashion-model.jpg --output outputs/demo/prepared
 python generate_local.py outputs/demo/prepared/fashion-model-input.png --output outputs/demo/reconstruction --device cpu --resolution 192 --threads 6
 ```
 
-Run `python -m http.server 8000 --bind 127.0.0.1` from the repo root and open the [local viewer](http://127.0.0.1:8000/viewer.html?model=outputs/demo/reconstruction/model.glb). The prebuilt demo is also available from the viewer’s **Load real-person demo** button. The CPU run at extraction resolution 192 produced a watertight mesh with 9,453 vertices and 18,914 faces. The mesh has arbitrary scale and vertex colors.
+Run `python -m http.server 8000 --bind 127.0.0.1` from the repo root and open the [local viewer](http://127.0.0.1:8000/viewer.html?model=outputs/demo/reconstruction/model.glb). The prebuilt demo is also available from the viewer’s **Load single-photo demo** button. The CPU run at extraction resolution 192 produced a watertight mesh with 9,453 vertices and 18,914 faces. The mesh has arbitrary scale and vertex colors.
