@@ -41,10 +41,18 @@ jobs:
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <html lang="en">
+          <head>
           <meta charset="utf-8">
-          <title>Local 3D Studio demo</title>
+          <title>Four-view human reconstruction · Local 3D Studio</title>
+          HTML
+          # Readers can share either public URL. Reuse the showcase's preview and attribution image.
+          grep -E '<(meta (property="og:|name="(description|twitter:card)")|link rel="canonical")' docs/four-view-demo/index.html >> _site/index.html
+          cat >> _site/index.html <<'HTML'
           <meta http-equiv="refresh" content="0; url=docs/four-view-demo/">
+          </head>
+          <body>
           <a href="docs/four-view-demo/">Open the four-view reconstruction demo</a>
+          </body>
           </html>
           HTML
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
