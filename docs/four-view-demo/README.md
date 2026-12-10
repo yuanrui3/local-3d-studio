@@ -2,7 +2,7 @@
 
 [Open the live demo](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/).
 
-Four full-body photographs supply appearance, anchor pose and placement for each capture. Two different cameras evaluate the frozen reconstruction. Selecting a photograph or render opens the matching crop at a higher resolution. The turntables show 72 renders of the same frozen representation around a virtual camera orbit in 5° steps.
+Four full-body photographs supply appearance, anchor pose and placement for each capture. Two different cameras evaluate the frozen reconstruction. Select **Show fit outline on photos** to trace the predicted silhouette on both held photographs. The trace uses the same opacity threshold and crop as the overlap measurement. Selecting a photograph or render opens the matching crop at a higher resolution. The turntables show 72 renders of the same frozen representation around a virtual camera orbit in 5° steps.
 
 | Capture | Four fitting cameras, anchor first | Held cameras | Held azimuth separation | Front / side silhouette IoU |
 | --- | --- | --- | ---: | ---: |

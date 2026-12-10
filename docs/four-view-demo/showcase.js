@@ -76,6 +76,14 @@ for (const section of document.querySelectorAll('main > section')) {
   const modes = section.querySelector('.mode-controls');
   const pairs = section.querySelector('.pairs');
   const orbit = section.querySelector('.orbit');
+  const outlineControl = section.querySelector('.outline-control');
+  const outlineToggle = outlineControl.querySelector('input');
+  const outlines = section.querySelectorAll('.fit-outline');
+  function updateOutlines() {
+    for (const outline of outlines) outline.hidden = !outlineToggle.checked;
+  }
+  outlineToggle.addEventListener('change', updateOutlines);
+  updateOutlines();
   let stopOrbit;
   modes.hidden = false;
   for (const button of modes.querySelectorAll('button')) {
@@ -85,6 +93,7 @@ for (const section of document.querySelectorAll('main > section')) {
       if (!rotate && stopOrbit) stopOrbit();
       orbit.hidden = !rotate;
       pairs.hidden = rotate;
+      outlineControl.hidden = rotate;
       for (const option of modes.querySelectorAll('button')) {
         option.setAttribute('aria-pressed', String(option === button));
       }

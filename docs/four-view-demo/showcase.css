@@ -19,6 +19,10 @@ section>p { margin:7px 0 12px; max-width:85ch; }
 button { font:inherit; color:#20463f; background:#fff; border:1px solid #71928b; border-radius:4px; padding:6px 13px; cursor:pointer; }
 .mode-controls button { border-radius:0 4px 4px 0; }
 .mode-controls button:first-child { border-radius:4px 0 0 4px; border-right:0; }
+.outline-control { display:inline-flex; align-items:center; gap:7px; margin-inline-start:16px; padding:5px; cursor:pointer; font-size:.9rem; }
+.outline-control input { accent-color:#205f54; width:16px; height:16px; margin:0; }
+.photo-frame { position:relative; }
+figure .fit-outline { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 button[aria-pressed=true] { background:#205f54; color:white; }
 .pairs { display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,3vw,32px); }
 h3 { display:flex; align-items:baseline; gap:10px; font-size:1.12rem; }
@@ -41,5 +45,6 @@ footer { margin-bottom:25px; } footer p { max-width:90ch; margin-bottom:10px; }
 @media(max-width:720px) {
   .pairs { grid-template-columns:1fr; gap:16px; }
   .masthead { font-size:.86rem; }
+  .outline-control { margin-inline-start:0; }
   figure img { height:clamp(280px,78vw,420px); }
 }
