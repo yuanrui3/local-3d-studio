@@ -6,6 +6,7 @@ on:
     paths:
       - 'viewer.html'
       - 'docs/hsrd-demo/**'
+      - 'docs/four-view-demo/**'
       - 'docs/assets/real-person-demo.glb'
       - '.github/workflows/demo-pages.yml'
       - 'vendor/web/model-viewer.min.js'
@@ -33,7 +34,7 @@ jobs:
       - name: Stage the viewer and public assets
         run: |
           mkdir -p _site/docs/assets _site/vendor/web
-          cp -R docs/hsrd-demo _site/docs/
+          cp -R docs/hsrd-demo docs/four-view-demo _site/docs/
           cp viewer.html _site/
           cp docs/assets/real-person-demo.glb _site/docs/assets/
           cp vendor/web/model-viewer.min.js vendor/web/LICENSE-* _site/vendor/web/
@@ -42,8 +43,8 @@ jobs:
           <html lang="en">
           <meta charset="utf-8">
           <title>Local 3D Studio demo</title>
-          <meta http-equiv="refresh" content="0; url=docs/hsrd-demo/">
-          <a href="docs/hsrd-demo/">Open the Local 3D Studio demo</a>
+          <meta http-equiv="refresh" content="0; url=docs/four-view-demo/">
+          <a href="docs/four-view-demo/">Open the four-view reconstruction demo</a>
           </html>
           HTML
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5

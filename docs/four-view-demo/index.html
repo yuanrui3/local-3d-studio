@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare four-photo human reconstructions with two independent camera views. Inspect SUMediPose and a CWIPC-SXR uniform in a 360° turntable.">
+  <title>Four-view human reconstruction · Local 3D Studio</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><a href="https://github.com/yuanrui3/local-3d-studio">Local 3D Studio</a><nav aria-label="Captures"><a href="#sumedipose">SUMediPose</a><a href="#cwisxr">CWI flight attendant</a></nav></header>
+  <main>
+    <h1>Human reconstruction from four photos</h1>
+    <p class="intro">Four synchronized photos build each avatar. Two cameras held out of fitting let you judge the same pose from the front and side.</p>
+    <section id="sumedipose" aria-labelledby="su-title">
+      <div class="section-head"><h2 id="su-title">SUMediPose</h2><span>Standing pose · 80.8° between held views</span></div>
+      <div class="mode-controls" hidden aria-label="SUMediPose display" role="group"><button type="button" data-mode="pairs" aria-pressed="true">Held views</button><button type="button" data-mode="orbit" aria-pressed="false">360° turntable</button></div>
+      <div class="pairs">
+        <article><h3>Front <small>C2</small></h3><div class="pair">
+          <figure><figcaption>Photograph</figcaption><a href="sumedipose/front-photo.webp"><img src="sumedipose/front-photo.webp" alt="Held front photograph of the standing SUMediPose participant."></a></figure>
+          <figure><figcaption>Four-view fit</figcaption><a href="sumedipose/front-fit.webp"><img src="sumedipose/front-fit.webp" alt="Reconstruction viewed from camera C2."></a></figure>
+        </div></article>
+        <article><h3>Side <small>C3</small></h3><div class="pair">
+          <figure><figcaption>Photograph</figcaption><a href="sumedipose/side-photo.webp"><img src="sumedipose/side-photo.webp" alt="Held side photograph showing the participant’s bowed head and staggered feet."></a></figure>
+          <figure><figcaption>Four-view fit</figcaption><a href="sumedipose/side-fit.webp"><img src="sumedipose/side-fit.webp" alt="Reconstruction viewed from camera C3."></a></figure>
+        </div></article>
+      </div>
+      <div class="orbit" hidden></div>
+      <p>The downward head tilt, torso and shorts carry through to the side view. The rendered head sits slightly high, the front foot shifts, and the chest and fingers lose detail.</p>
+      <p class="results">Silhouette overlap with automatic person masks: <strong>78.3%</strong> front · <strong>75.9%</strong> side.</p>
+      <div class="links"><a href="sumedipose/six-views.jpg">Six original camera views</a><a href="sumedipose/comparison.jpg">Full comparison figure</a><a href="https://doi.org/10.7910/DVN/GRRROM">Source dataset</a></div>
+      <p class="credit">Photos by Chris-Mari Schreuder, Oloff Bergh, Lizé Steyn and Rensu P. Theart, Stellenbosch University.</p>
+    </section>
+    <section id="cwisxr" aria-labelledby="cwi-title">
+      <div class="section-head"><h2 id="cwi-title">CWI flight attendant</h2><span>Opening stance · 62.5° between held views</span></div>
+      <div class="mode-controls" hidden aria-label="CWI flight attendant display" role="group"><button type="button" data-mode="pairs" aria-pressed="true">Held views</button><button type="button" data-mode="orbit" aria-pressed="false">360° turntable</button></div>
+      <div class="pairs">
+        <article><h3>Front <small>Master camera</small></h3><div class="pair">
+          <figure><figcaption>Photograph</figcaption><a href="cwisxr/front-photo.webp"><img loading="lazy" src="cwisxr/front-photo.webp" alt="Held front photograph of the performer in a navy uniform with gold trim."></a></figure>
+          <figure><figcaption>Four-view fit</figcaption><a href="cwisxr/front-fit.webp"><img loading="lazy" src="cwisxr/front-fit.webp" alt="Four-view reconstruction seen from the master camera."></a></figure>
+        </div></article>
+        <article><h3>Side-oblique <small>Sub 5</small></h3><div class="pair">
+          <figure><figcaption>Photograph</figcaption><a href="cwisxr/side-photo.webp"><img loading="lazy" src="cwisxr/side-photo.webp" alt="Held side-oblique photograph of the uniform and hands held behind the back."></a></figure>
+          <figure><figcaption>Four-view fit</figcaption><a href="cwisxr/side-fit.webp"><img loading="lazy" src="cwisxr/side-fit.webp" alt="Reconstructed side-oblique view with one hand down at the side."></a></figure>
+        </div></article>
+      </div>
+      <div class="orbit" hidden></div>
+      <p>The cap, buttons and gold lapels are recognizable. From the side, the fit lowers one of the hands clasped behind the performer’s back and softens the jacket trim.</p>
+      <p class="results">Silhouette overlap with automatic person masks: <strong>81.1%</strong> front · <strong>74.0%</strong> side-oblique.</p>
+      <div class="links"><a href="cwisxr/six-views.jpg">Six original camera views</a><a href="cwisxr/comparison.jpg">Full comparison figure</a><a href="https://www.dis.cwi.nl/cwipc-sxr-dataset/">Source dataset</a></div>
+      <p class="credit">Photos by Ignacio Reimat, Evangelos Alexiou, Jack Jansen, Irene Viola, Shishir Subramanyam and Pablo Cesar, CWI.</p>
+    </section>
+    <footer><p>Each photo and render share a camera, crop and scale. The displays are noncommercial research adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Reconstruction uses LHM++, SMPL-X and FLAME.</p>
+      <div class="links"><a href="https://github.com/yuanrui3/local-3d-studio/tree/main/docs/four-view-demo#capture-and-model-credits">Capture and model credits</a><a href="../hsrd-demo/">HSRD four-camera and 108-camera comparison</a><a href="../../viewer.html">Single-photo mesh viewer</a></div></footer>
+  </main>
+</body>
+</html>

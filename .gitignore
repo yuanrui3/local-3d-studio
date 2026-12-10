@@ -72,3 +72,19 @@ Thumbs.db
 !/docs/hsrd-demo/hsrd-0102-019.glb
 !/docs/hsrd-demo/texture-detail.jpg
 !/docs/hsrd-demo/whole-body.jpg
+
+# Public CC BY-NC-SA figures reviewed for the four-view showcase
+!/docs/four-view-demo/sumedipose/front-photo.webp
+!/docs/four-view-demo/sumedipose/front-fit.webp
+!/docs/four-view-demo/sumedipose/side-photo.webp
+!/docs/four-view-demo/sumedipose/side-fit.webp
+!/docs/four-view-demo/sumedipose/orbit-frames.webp
+!/docs/four-view-demo/sumedipose/comparison.jpg
+!/docs/four-view-demo/sumedipose/six-views.jpg
+!/docs/four-view-demo/cwisxr/front-photo.webp
+!/docs/four-view-demo/cwisxr/front-fit.webp
+!/docs/four-view-demo/cwisxr/side-photo.webp
+!/docs/four-view-demo/cwisxr/side-fit.webp
+!/docs/four-view-demo/cwisxr/orbit-frames.webp
+!/docs/four-view-demo/cwisxr/comparison.jpg
+!/docs/four-view-demo/cwisxr/six-views.jpg

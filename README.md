@@ -8,21 +8,15 @@ Local 3D reconstruction from clothed photos. Generate a vertex-colored GLB from 
 
 ## Real-person demo
 
-**4 photos with LHM++ and 108 photos with photogrammetry**
+**Four full-body photos, two held cameras.** Compare the SUMediPose reconstruction with synchronized front and side photographs from cameras 80.8° apart. The CWI flight-attendant example shows how well the same four-view method recovers a clothed silhouette, jacket trim and hands behind the back.
 
-![The held front photograph next to both reconstructed fits](docs/hsrd-demo/four-and-108-front.jpg)
+[![SUMediPose held front and side photographs alongside their four-view reconstructions](docs/four-view-demo/sumedipose/comparison.jpg)](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/)
 
-![The held side photograph next to both reconstructed fits](docs/hsrd-demo/four-and-108-side.jpg)
+[Open the demo and rotate both reconstructions](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/) · [CWI clothing comparison](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/#cwisxr) · [Capture and model credits](docs/four-view-demo/README.md)
 
-[See the four LHM++ input photographs](docs/hsrd-demo/four-input-photos.jpg)
+Photographs by Schreuder, Bergh, Steyn and Theart (SUMediPose), and Reimat et al. (CWIPC-SXR). The capture photographs and our research adaptations use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). These four-view results use LHM++ with SMPL-X and FLAME.
 
-We ran the DanceNet3D four-view LHM++ method on four HSRD-100 photos and compared it with photogrammetry from 108 cameras. The same front and side photographs were excluded from both fits. Four views recover the sweater and headband, but the phone is missing and the profile and elbow are displaced. The 108-camera fit resolves the knit and follows both outlines more closely.
-
-[Open the interactive demo](https://yuanrui3.github.io/local-3d-studio/) · [Download the 108-camera mesh](docs/hsrd-demo/hsrd-0102-019.glb) · [Capture, credits and fit details](docs/hsrd-demo/CREDITS.md)
-
-The four-view image is a rendered research result made with LHM++ (Qiu et al.), SMPL-X (Pavlakos et al., CVPR 2019), and FLAME (Li et al., SIGGRAPH Asia 2017). The downloadable mesh is the separate 108-camera photogrammetry reconstruction. [LHM++](https://lingtengqiu.github.io/LHM%2B%2B/) · [Checkpoint terms](https://github.com/aigc3d/LHM-plusplus/blob/906b5d9fb967ab42efb92f6fa55bf22cac86b653/LICENSE_WEIGHT) · [SMPL-X](https://smpl-x.is.tuebingen.mpg.de/) · [FLAME](https://flame.is.tuebingen.mpg.de/)
-
-Digital Reality Lab released this [HSRD-100 capture](https://huggingface.co/datasets/digitalrealitylab/HSRD-100) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [original single-photo example](docs/real-person-demo.md) is also available.
+The [HSRD four-camera and 108-camera comparison](https://yuanrui3.github.io/local-3d-studio/docs/hsrd-demo/) and the [original single-photo example](docs/real-person-demo.md) are also available.
 
 ## Run the CPU benchmark
 

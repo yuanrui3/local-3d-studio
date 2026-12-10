@@ -18,3 +18,5 @@ The `vendor/sources.json` and `weights-manifest.json` manifests identify the exa
 The [real-person demo](docs/real-person-demo.md) identifies the CC0 source photograph and the changes used to produce the preview and mesh.
 
 The [HSRD-100 demo credits](docs/hsrd-demo/CREDITS.md) identify the source photographs, the project's reconstruction and applicable terms.
+
+The [four-view showcase credits](docs/four-view-demo/README.md) identify the SUMediPose and CWIPC-SXR photographers, modifications and model terms. The photographs and derived display media are CC BY-NC-SA 4.0.
