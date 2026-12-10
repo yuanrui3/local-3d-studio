@@ -11,6 +11,8 @@ Four full-body photographs supply appearance, anchor pose and placement for each
 
 IoU is the intersection of the rendered and estimated foreground masks divided by their union. The reference masks come from Mask R-CNN on the held photographs. The camera calibration, photo crop and display scale are shared within each photograph–render pair. For CWI, the fitting and evaluation masks select the performer standing at the center of the rig. The side-oblique view shows the arm-pose error even though the navy fabric and cap are recognizable.
 
+The measurement record gives the full-resolution pixel counts, mask selection and crop coordinates for each held photo. [Silhouette measurements](measurements.md)
+
 ## Capture and model credits
 
 **SUMediPose.** Photographs by Chris-Mari Schreuder, Oloff Bergh, Lizé Steyn and Rensu P. Theart, Stellenbosch University. We selected one synchronized instant, estimated a new four-view reconstruction and cropped the photo and render together for display. [Dataset](https://doi.org/10.7910/DVN/GRRROM) · [Capture details and attribution](sumedipose/CREDITS.md)
