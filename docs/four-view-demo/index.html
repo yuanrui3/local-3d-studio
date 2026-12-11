@@ -43,6 +43,12 @@
       <p>The downward head tilt, torso and shorts carry through to the side view. The rendered head sits slightly high, the front foot shifts, and the chest and fingers lose detail.</p>
       <p class="results">Silhouette overlap with automatic person masks: <strong>78.3%</strong> front · <strong>75.9%</strong> side.</p>
       <div class="links"><a href="sumedipose/six-views.jpg">Six original camera views</a><a href="sumedipose/comparison.jpg">Full comparison figure</a><a href="https://doi.org/10.7910/DVN/GRRROM">Source dataset</a></div>
+      <details class="fit-comparison" id="sumedipose-comparison">
+        <summary>Compare one- and four-photo fits</summary>
+        <p>Using four photos to estimate the same avatar’s size and position raised its average outline overlap from <strong>58.6% to 77.3%</strong> on the two held cameras. Rebuilding the avatar from all four photos at that position scored <strong>77.1%</strong>.</p>
+        <p>Rebuilding improved color on both views. Average color error on the foreground shared by the two fits fell from <strong>25.42 to 16.85</strong> on a 0–255 scale.</p>
+        <a class="comparison-plate" href="sumedipose/one-and-four-photo-fits.png"><img src="sumedipose/one-and-four-photo-fits.png" loading="lazy" decoding="async" width="1740" height="1166" alt="SUMediPose front and side photographs beside all four combinations of one- or four-photo avatars and placements."><span>Open full-size SUMediPose comparison</span></a>
+      </details>
       <p class="credit">Photos by Chris-Mari Schreuder, Oloff Bergh, Lizé Steyn and Rensu P. Theart, Stellenbosch University.</p>
     </section>
     <section id="cwisxr" aria-labelledby="cwi-title">
@@ -64,6 +70,12 @@
       <p>The cap, buttons and gold lapels are recognizable. From the side, the fit lowers one of the hands clasped behind the performer’s back and softens the jacket trim.</p>
       <p class="results">Silhouette overlap with automatic person masks: <strong>81.1%</strong> front · <strong>74.0%</strong> side-oblique.</p>
       <div class="links"><a href="cwisxr/six-views.jpg">Six original camera views</a><a href="cwisxr/comparison.jpg">Full comparison figure</a><a href="https://www.dis.cwi.nl/cwipc-sxr-dataset/downloads/">Source dataset</a></div>
+      <details class="fit-comparison" id="cwisxr-comparison">
+        <summary>Compare one- and four-photo fits</summary>
+        <p>Using four photos to estimate the same avatar’s size and position raised its average outline overlap from <strong>61.0% to 78.4%</strong> on the two held cameras. Rebuilding the avatar from all four photos at that position scored <strong>77.6%</strong>.</p>
+        <p>Rebuilding improved color in the front view and worsened it in the side-oblique view. Average color error on the foreground shared by the two fits changed from <strong>14.74 to 14.82</strong> on a 0–255 scale.</p>
+        <a class="comparison-plate" href="cwisxr/one-and-four-photo-fits.png"><img src="cwisxr/one-and-four-photo-fits.png" loading="lazy" decoding="async" width="1740" height="1166" alt="CWIPC-SXR front and side-oblique photographs beside all four combinations of one- or four-photo avatars and placements."><span>Open full-size CWI comparison</span></a>
+      </details>
       <p class="credit">Photos by Ignacio Reimat, Evangelos Alexiou, Jack Jansen, Irene Viola, Shishir Subramanyam and Pablo Cesar, CWI.</p>
     </section>
     <footer><p>Each photo and render share a camera, crop and scale. The displays are noncommercial research adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Reconstruction uses LHM++, SMPL-X and FLAME.</p>

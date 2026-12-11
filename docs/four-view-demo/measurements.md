@@ -11,6 +11,19 @@ Each reconstruction used four synchronized photographs. We rendered the fitted p
 
 **Intersection** counts pixels inside both outlines. **Missed** counts pixels inside only the photo mask. **Extra** counts pixels inside only the render. The union is the sum of those three counts. Intersection divided by union gives the score, with 1.0 indicating complete overlap.
 
+## One- and four-photo fits on the same cameras
+
+One or four donor photos supplied the avatar. Independently, one or four donor photos supplied the estimate of its size and position. The pose came from the same anchor photo in all four fits. Each comparison uses the full sensor for scoring. For display, each row shares a crop around the photo mask and the four predicted outlines. The two instants had previously been chosen for this demo. [SUMediPose comparison](sumedipose/one-and-four-photo-fits.png) · [CWIPC-SXR comparison](cwisxr/one-and-four-photo-fits.png)
+
+| Held camera | 1-photo avatar, 1-photo placement | 4-photo avatar, 1-photo placement | 1-photo avatar, 4-photo placement | 4-photo avatar, 4-photo placement |
+|---|---:|---:|---:|---:|
+| SUMediPose C2, front | .5981 | .5953 | .7958 | .7829 |
+| SUMediPose C3, side | .5742 | .5817 | .7509 | .7591 |
+| CWIPC-SXR master, front | .7011 | .6935 | .8157 | .8106 |
+| CWIPC-SXR sub_5, side-oblique | .5195 | .5117 | .7525 | .7405 |
+
+At four-photo placement, we also compared RGB values on pixels shared by the photo mask and both avatars. Each pixel contributed the absolute error in its three 8-bit channels. The front and side camera means received equal weight. Rebuilding with four photos reduced mean error from **25.42 to 16.85** on SUMediPose. On CWIPC-SXR the front improved and the side worsened, taking the mean from **14.74 to 14.82**. The comparison reproduced all four original four-photo renders and their silhouette scores exactly. [Capture credits and image license](README.md#capture-and-model-credits)
+
 ## How the masks were made
 
 The reconstruction mask includes pixels with saved 8-bit Gaussian opacity **128 or higher** in the full camera image. The demo’s optional outline traces this mask. The independent photo mask comes from TorchVision’s Mask R-CNN ResNet-50 FPN v2, using fixed COCO V1 weights. Both silhouettes can contribute error. For example, the detector can place a shoe boundary differently from a human annotator. [TorchVision model and weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.maskrcnn_resnet50_fpn_v2.html)

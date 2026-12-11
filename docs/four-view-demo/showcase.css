@@ -34,6 +34,12 @@ figure img { display:block; width:100%; height:clamp(295px,34vw,490px); object-f
 .results { font-size:.94rem; }
 .links { font-size:.9rem; }
 .credit { margin:.55rem 0 0; }
+.fit-comparison { margin:16px 0 12px; padding:0 14px; border:1px solid #c4d0c9; border-radius:4px; background:#fff; }
+.fit-comparison summary { padding:10px 0; cursor:pointer; font-weight:650; color:#185d55; }
+.fit-comparison summary:focus-visible { outline:3px solid #ba622d; outline-offset:2px; }
+.fit-comparison p { margin:0 0 .65rem; max-width:84ch; }
+.comparison-plate { display:block; max-width:960px; margin:14px 0; font-size:.95rem; }
+.comparison-plate img { display:block; width:100%; height:auto; margin-bottom:5px; border:1px solid #cbd5d0; }
 footer { margin-bottom:25px; } footer p { max-width:90ch; margin-bottom:10px; }
 .orbit { width:min(100%,650px); margin:0 auto; }
 .orbit canvas { display:block; background:white; width:100%; height:clamp(320px,43vw,500px); object-fit:contain; touch-action:pan-y; cursor:grab; border:1px solid #cbd5d0; }
