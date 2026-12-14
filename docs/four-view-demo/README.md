@@ -2,6 +2,10 @@
 
 [Open the live demo](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/).
 
+Use the [four-view model guide](../four-view-model.md) to generate a new posed field from prepared views. `python studio.py model --current` identifies the validated model revision for a new run.
+
+As a release check, we rebuilt SUMediPose from its four fitting images and rendered it at both held cameras. Comparing the new renders with the archived showcase renders gave silhouette IoU 0.9985 on C2 and 0.9989 on C3. Inside the union of each pair of silhouettes, the mean absolute RGB differences were 0.47 and 0.62 on a 0–255 scale. The table below compares the reconstruction with the actual photographs.
+
 Four full-body photographs supply appearance, anchor pose and placement for each capture. Two different cameras evaluate the frozen reconstruction. Select **Show fit outline on photos** to trace the predicted silhouette on both held photographs. The trace uses the same opacity threshold and crop as the overlap measurement. Selecting a photograph or render opens the matching crop at a higher resolution. The turntables show 72 renders of the same frozen representation around a virtual camera orbit in 5° steps.
 
 | Capture | Four fitting cameras, anchor first | Held cameras | Held azimuth separation | Front / side silhouette IoU |

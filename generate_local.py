@@ -162,7 +162,7 @@ def main():
     mesh.export(args.output/'model.glb')
     mesh.export(args.output/'model.ply')
     elapsed=time.monotonic()-start
-    manifest={'backend':'TripoSR','weights':'stabilityai/TripoSR','device':str(device),
+    manifest={'model_id':'triposr-single-photo','backend':'TripoSR','weights':'stabilityai/TripoSR','device':str(device),
               'runtime':runtime_receipt(device),
               'model_provenance':recorded_model_provenance(sources),
               'mesh_extraction':{'density_queries':str(device),

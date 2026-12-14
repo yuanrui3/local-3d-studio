@@ -3,6 +3,7 @@ name: CPU checks
 on:
   push:
     branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
 
 permissions:
@@ -20,8 +21,28 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest test_held_orientation_relief_v001
+      - name: Check the published model and reconstruction receipts
+        run: python -m unittest test_studio
+      - run: python -m pip install -r requirements.txt scipy==1.14.1 opencv-python-headless==4.10.0.84
+      - run: python -m unittest test_held_orientation_relief_v001 test_studio_cameras
       - run: |
           mkdir -p outputs
           python -m experiments.held_orientation_relief_v001 --output outputs/held-relief.json
+
+  release:
+    name: Publish the tested version
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish release notes from the annotated version tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          if ! gh release view "$VERSION" > /dev/null 2>&1; then
+            gh release create "$VERSION" --verify-tag --title "Local 3D Studio $VERSION" --notes-from-tag
+          fi

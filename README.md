@@ -2,9 +2,25 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24448765.svg)](https://doi.org/10.5281/zenodo.24448765)
 
-Local 3D reconstruction from clothed photos. Generate a vertex-colored GLB from a photo you can use, inspect it in a browser, and run a synthetic benchmark that tests when shading supports a claim about surface geometry.
+Local 3D reconstruction from clothed photos. The current four-view human model is **LHM++ PixelShuffle**. It takes four prepared views of one pose plus the anchor's SMPL-X parameters and exports a posed Gaussian field. Single-photo TripoSR is available as a separate mesh baseline.
 
-[View the real-person demo](#real-person-demo) · [Run the CPU benchmark](#run-the-cpu-benchmark) · [Reconstruct a photo](docs/photo-reconstruction.md) · [Contribute](CONTRIBUTING.md)
+[Run the four-view model](docs/four-view-model.md) · [View the demo](#real-person-demo) · [Run the single-photo baseline](docs/photo-reconstruction.md) · [Contribute](CONTRIBUTING.md)
+
+## Use the current model
+
+From the checkout, `python studio.py model --current` shows the published checkpoint and whether your installed field builder matches it (`installed_matches_current`). This check needs Python and a connection to GitHub. The fit runs locally on a configured NVIDIA GPU. Use the paths to your prepared inputs and downloaded models in the example below.
+
+```sh
+python studio.py model --current
+python studio.py fit --current --upstream /path/to/LHM-plusplus --weights /path/to/LHMPP-700M-PixelShuffle \
+  --human-models /path/to/human_model_files --priors /path/to/pretrained_models \
+  --images anchor.png side.png rear.png other.png --anchor-pose anchor.json --output outputs/four-view
+python studio.py verify outputs/four-view --current
+```
+
+The [four-view guide](docs/four-view-model.md) gives the input formats and setup. Keep the resulting `manifest.json` beside `field.npz`. Verification checks the recorded model and runner against the published lock and hashes the actual field. Omit `--current` to use the lock in a pinned checkout offline.
+
+**Using Studio from another project.** Put `python /path/to/studio.py verify RUN_DIR --current` in the avatar import step and stop the import if it exits with an error. Add that same instruction to the consuming project's `AGENTS.md` so its agents see it. If a game converts the field to a mesh or other runtime asset, record the verified field hash and the exported file hash during conversion, then check the hash of the file the game actually loads. This catches an old mesh still shipping after a new reconstruction.
 
 ## Real-person demo
 
@@ -14,7 +30,7 @@ Local 3D reconstruction from clothed photos. Generate a vertex-colored GLB from 
 
 [Open the demo and rotate both reconstructions](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/) · [CWI clothing comparison](https://yuanrui3.github.io/local-3d-studio/docs/four-view-demo/#cwisxr) · [Capture and model credits](docs/four-view-demo/README.md)
 
-These turntables show 72 views of each fixed pose from our four-view LHM++ research pipeline using SMPL-X and FLAME. The reconstruction instructions below cover the single-photo mesh workflow.
+These turntables show 72 views of each fixed pose from the four-view LHM++ pipeline using SMPL-X and FLAME. With an estimated source pose, the [field builder](docs/four-view-model.md) creates the posed Gaussians. The [calibrated camera guide](docs/calibrated-cameras.md) shows how to place that field and render a held camera for comparison with its photograph.
 
 Photographs by Schreuder, Bergh, Steyn and Theart (SUMediPose), and Reimat et al. (CWIPC-SXR). The capture photographs and our research adaptations use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
@@ -47,7 +63,7 @@ The command prints `"passed": true` and writes `outputs/held-relief.json`. Use a
 
 To inspect the generated surface in 3D, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root, then open the [local synthetic preview](http://127.0.0.1:8000/viewer.html?model=docs/assets/synthetic-patch.glb).
 
-## Reconstruct a photo
+## Single-photo mesh baseline
 
 The [photo reconstruction guide](docs/photo-reconstruction.md) covers Python dependencies, pinned TripoSR model downloads, foreground preparation, and GLB export. It includes the commands for opening `viewer.html` locally and inspecting a generated GLB. Source photos stay on your machine during reconstruction.
 

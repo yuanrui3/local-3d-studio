@@ -1,6 +1,6 @@
-# Reconstruct a clothed photo locally
+# Single-photo TripoSR mesh baseline
 
-This guide uses the single-photo TripoSR backend. The input is a local photo with one visible subject. The output is a vertex-colored GLB and PLY with an estimated shape. The rear surface is inferred from the model prior, and the model has arbitrary scale.
+Use this workflow when you want a mesh estimate from one photo. For the current four-view human model used in the showcase, use the [LHM++ field builder](four-view-model.md). The single-photo TripoSR baseline takes a local photo with one visible subject and produces a vertex-colored GLB and PLY. TripoSR infers the rear surface from its prior and the mesh has arbitrary scale.
 
 ## Install and download
 

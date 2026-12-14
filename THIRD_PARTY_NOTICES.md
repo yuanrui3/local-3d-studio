@@ -4,6 +4,8 @@ The root MIT license applies to this project's original code and documentation. 
 
 | Component | Role | License or terms |
 | --- | --- | --- |
+| [LHM++](https://github.com/aigc3d/LHM-plusplus/tree/906b5d9fb967ab42efb92f6fa55bf22cac86b653) and LHMPP-700M-PixelShuffle | Four-view human field builder and downloaded checkpoint | [Source license](https://github.com/aigc3d/LHM-plusplus/blob/906b5d9fb967ab42efb92f6fa55bf22cac86b653/LICENSE), [noncommercial research terms for weights](https://github.com/aigc3d/LHM-plusplus/blob/906b5d9fb967ab42efb92f6fa55bf22cac86b653/LICENSE_WEIGHT) |
+| [SMPL-X](https://smpl-x.is.tue.mpg.de/) and [FLAME](https://flame.is.tue.mpg.de/) | Body and face parameters used with LHM++ | Obtain the model assets under the respective authors’ terms. |
 | [Google model-viewer 3.5.0](https://github.com/google/model-viewer/tree/v3.5.0) | Vendored browser viewer | [Apache 2.0](vendor/web/LICENSE-model-viewer), with bundled [Three.js](vendor/web/LICENSE-three), [Lit](vendor/web/LICENSE-lit), [fflate](vendor/web/LICENSE-fflate), and [gainmap-js](vendor/web/LICENSE-gainmap) |
 | [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | Downloaded reconstruction source | [MIT](https://github.com/VAST-AI-Research/TripoSR/blob/main/LICENSE) |
 | [TripoSR weights](https://huggingface.co/stabilityai/TripoSR) | Downloaded reconstruction checkpoint | MIT, as declared in the upstream model repository |

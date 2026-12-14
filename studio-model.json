@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "lhmpp-pixelshuffle-four-view-v1",
+  "model": "LHMPP-700M-PixelShuffle",
+  "views": 4,
+  "input": "Four prepared full-body views of one pose, anchor first, and SMPL-X parameters for that anchor.",
+  "output": "Posed Gaussian field in anchor coordinates (field.npz)",
+  "upstream": {
+    "repository": "https://github.com/aigc3d/LHM-plusplus",
+    "commit": "906b5d9fb967ab42efb92f6fa55bf22cac86b653"
+  },
+  "checkpoint": {
+    "repository": "Damo_XR_Lab/LHMPP-700M-PixelShuffle",
+    "revision": "5f1c4274068e11b93721219618d36594b6087cb6",
+    "files": {
+      "config.json": "c365a99f917e21e42ef7ee1b7b15b71e4a76e815efeded095e4b5657b2bc8cee",
+      "model.safetensors": "aa0750e7632352c50421c0e041f1e543277ce73a3af7ff26e446399394cac21e"
+    }
+  },
+  "runner": {"file": "studio_field.py", "sha256": "9f0dfa8df3999b4313b08217a5b2bc9cdcea421d6a9e2f017b85677e792301c7"}
+}
