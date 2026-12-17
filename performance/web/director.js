@@ -32,7 +32,7 @@ async function direct() {
     neutral:{}, warm:{Smile:75, Cheeks:30, Brows:14},
     intent:{Brows:-65, Tension:70, Blink:8}, surprise:{Jaw:70,Brows:88,Cheeks:8}
   };
-  let action="wave", view="body", time=1.22, playing=true, dirty=true, previous=null;
+  let action=initialAction, view="body", time=action==="wave"?1.22:0, playing=true, dirty=true, previous=null;
   let yaw=-.23, pitch=.06, zoom=1, drag=null;
   let last=performance.now(), before=last, frames=0, lastPose=null;
   const threshold = renderer.gl ? 1000/60 : 1000/24;
@@ -122,8 +122,23 @@ async function direct() {
     choose("[data-face]", document.querySelector('[data-face="'+name+'"]'));
     dirty=true;
   }
-  preset("warm");
-  function expression() {
+  let rise=0;
+  function selectAction(button, initial=false) {
+    const keys=character.clips[action].frames;
+    const recorded=keys.some(f=>Object.hasOwn(f,"face"));
+    // A fixed take-wide framing leaves room above the head on jumps.
+    rise=recorded ? keys.reduce((high,f)=>Math.max(high,f.translation[1]),0) : 0;
+    byId("recording").style.display=recorded?"flex":"none";
+    byId("take").textContent=button.textContent;
+    choose("[data-clip]",button);
+    if (recorded) {
+      preset("neutral");
+      if (initial) byId("light").value="1";
+    }
+  }
+  preset(action==="wave"?"warm":"neutral");
+  selectAction([...document.querySelectorAll("[data-clip]")].find(b=>b.dataset.clip===action),true);
+  function expression(pose) {
     const read=k=>Number(dials[k].value)/100;
     const out={jawOpen:read("Jaw"), mouthInterior:Math.min(1,3*read("Jaw")),
                browInnerUp:Math.max(0,read("Brows")),faceTension:read("Tension")};
@@ -134,7 +149,8 @@ async function direct() {
         eyeLookOut:sideways,eyeLookIn:-sideways,eyeLookUp:read("Gaze Y"),eyeLookDown:-read("Gaze Y")};
       for (const [key,value] of Object.entries(weights)) if (value>0) out[key+side]=value;
     }
-    return track ? {...out,...track.sample(sound ? sound.currentTime : trackTime)} : out;
+    if (track) return {...out,...track.sample(sound ? sound.currentTime : trackTime)};
+    return byId("followFace").checked ? {...out,...pose.face} : out;
   }
   function play(on) {
     playing=on;
@@ -163,8 +179,7 @@ async function direct() {
     previous=playing && lastPose ? {pose:lastPose,start:performance.now()} : null;
     action=b.dataset.clip;
     time=playing?0:character.clips[action].duration*(action==="kick"?.53:.44);
-    byId("take").textContent=b.textContent;
-    choose("[data-clip]",b);
+    selectAction(b);
     dirty=true;
   };
   for (const b of document.querySelectorAll("[data-face]")) b.onclick=()=>preset(b.dataset.face);
@@ -175,7 +190,7 @@ async function direct() {
     zoom=1; pitch=view==="body"?.06:0;
     dirty=true;
   };
-  for (const id of ["lod","skeleton","light","partner"]) byId(id).onchange=()=>{dirty=true;};
+  for (const id of ["lod","skeleton","light","partner","followFace"]) byId(id).onchange=()=>{dirty=true;};
   byId("resetView").onclick=()=>{yaw=0; pitch=0; zoom=1; dirty=true;};
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);
@@ -211,7 +226,7 @@ async function direct() {
     }
     lastPose=pose;
     const lod=byId("lod").value;
-    const actor=character.sample(action,time,expression(),{pose,lod});
+    const actor=character.sample(action,time,expression(pose),{pose,lod});
     const cast=[actor];
     if (byId("partner").checked) {
       const second=partner.sample("explain",time+.4,{browInnerUp:.3,mouthSmileLeft:.2,mouthSmileRight:.2}, {lod});
@@ -219,8 +234,8 @@ async function direct() {
       cast.push(second);
     }
     const head=actor.joints[15], body=view==="body";
-    const target=body?[cast.length===2?.34:0,footY+height*.5,0]:[head[0],head[1]-(view==="face"?-.012:.18),head[2]+.034];
-    const span=body?height*1.19:view==="face"?.40:.92;
+    const target=body?[cast.length===2?.34:0,footY+(height+rise)*.5,0]:[head[0],head[1]-(view==="face"?-.012:.18),head[2]+.034];
+    const span=body?(height+rise)*1.19:view==="face"?.40:.92;
     const scale=zoom*Math.min(h/span,w/(body?(cast.length===2?2.12:1.52):span*.91));
     const camera={yaw,pitch,target,scale,exposure:Number(byId("light").value)};
     const project=([x,y,z])=>{

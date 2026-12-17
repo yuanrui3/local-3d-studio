@@ -30,6 +30,16 @@ def transforms(joints, parents, pose):
     return np.concatenate((rotation, shift[:, :, None]), 2).astype("<f4"), world
 
 
+def validate_face(face, controls=None):
+    """Reject invalid recorded controls before interpolation or deformation."""
+    if not isinstance(face, Mapping):
+        raise ValueError("Expected named expression controls")
+    for name, value in face.items():
+        if (not isinstance(name, str) or (controls is not None and name not in controls)
+                or isinstance(value, bool) or not isinstance(value, Real) or not 0 <= value <= 1):
+            raise ValueError(f"Unknown or out-of-range control: {name}")
+
+
 def sample_clip(clip, seconds):
     """Interpolate dense, unwrapped local rotation vectors between samples."""
     if isinstance(seconds, bool) or not isinstance(seconds, Real) or not np.isfinite(seconds):
@@ -39,8 +49,15 @@ def sample_clip(clip, seconds):
     index = min(int(phase), len(frames)-2)
     weight = phase - index
     a, b = frames[index:index+2]
-    return {key: np.asarray(a[key])*(1-weight) + np.asarray(b[key])*weight
+    pose = {key: np.asarray(a[key])*(1-weight) + np.asarray(b[key])*weight
             for key in ("rotation", "translation", "ball", "ballOpacity") if key in a and key in b}
+    if "face" in a or "face" in b:
+        left, right = a.get("face", {}), b.get("face", {})
+        validate_face(left)
+        validate_face(right)
+        pose["face"] = {name: left.get(name, 0)*(1-weight) + right.get(name, 0)*weight
+                        for name in sorted(left.keys() | right.keys())}
+    return pose
 
 
 class Character:
@@ -67,6 +84,10 @@ class Character:
 
     def __init__(self, meta, arrays, clips):
         self.meta, self.arrays, self.clips = meta, arrays, clips
+        for clip in clips.values():
+            for frame in clip["frames"]:
+                if "face" in frame:
+                    validate_face(frame["face"], meta["controls"])
         self.joints = _numeric(meta["joints"]).astype(float)
         self.parents = _numeric(meta["parents"])
         if (self.joints.shape != (55, 3) or self.parents.shape != (55,) or
@@ -79,30 +100,22 @@ class Character:
         """Use clip time, an external local pose, or 55 world skin matrices (3x4)."""
         if matrices is not None and pose is not None:
             raise ValueError("Supply pose or skin matrices, not both")
-        if face is not None and not isinstance(face, Mapping):
-            raise ValueError("Expected named expression controls")
         if not isinstance(lod, str) or lod not in self.meta["levels"]:
             raise ValueError("Invalid level of detail")
         if matrices is None:
             if pose is None:
                 pose = sample_clip(self.clips[action], seconds)
             matrices, joints = transforms(self.joints, self.parents, pose)
+            if face is None and "face" in pose:
+                face = pose["face"]
+                validate_face(face, self.meta["controls"])
         else:
             matrices = _numeric(matrices).astype(np.float32, copy=False)
             if matrices.shape != (55, 3, 4) or not np.isfinite(matrices).all():
                 raise ValueError("Expected 55 finite 3x4 rest-to-world transforms")
             joints = np.einsum("nij,nj->ni", matrices[:, :, :3], self.joints) + matrices[:, :, 3]
         arrays = self.arrays
-        xyz = arrays["xyz"].copy()
-        rgb = arrays["rgb"].copy()
-        for name, value in (face or {}).items():
-            if (name not in self.meta["controls"] or isinstance(value, bool)
-                    or not isinstance(value, Real) or not 0 <= value <= 1):
-                raise ValueError(f"Unknown or out-of-range control: {name}")
-            if value:
-                ids = arrays[name + ".ids"]
-                xyz[ids] += value * arrays[name + ".xyz"]
-                rgb[ids] += value * arrays[name + ".rgb"]
+        xyz, rgb = self._appearance(face)
         ids = arrays["order"][:self.meta["levels"][lod]]
         bones = arrays["bones"][ids]
         weights = arrays["weights"][ids]
@@ -118,3 +131,17 @@ class Character:
                 "opacity": arrays["opacity"][ids], "point_ids": ids, "joints": joints,
                 "ball": None if pose is None else pose.get("ball"),
                 "ballOpacity": 0 if pose is None else pose.get("ballOpacity", 0)}
+
+    def _appearance(self, face):
+        """Apply sparse edits in stable point order, prior to skinning."""
+        arrays = self.arrays
+        if face is None:
+            face = {}
+        validate_face(face, self.meta["controls"])
+        xyz, rgb = arrays["xyz"].copy(), arrays["rgb"].copy()
+        for name in sorted(face):
+            if face[name]:
+                ids = arrays[name + ".ids"]
+                xyz[ids] += face[name] * arrays[name + ".xyz"]
+                rgb[ids] += face[name] * arrays[name + ".rgb"]
+        return xyz, rgb

@@ -10,7 +10,9 @@ Local 3D reconstruction from clothed photos. The current four-view human model i
 
 The **animatable export** saves the canonical field once. Direct the body and face independently and reuse the same character in Python or JavaScript. The offline stage supports voice and face tracks, camera orbit, contact previews and a second actor.
 
-[Import a character](docs/production.md) · [Capture a new identity](docs/canonical.md) · [Check the measurements and limits](docs/production-results.md) · [Read the audit](docs/production-audit.md)
+[Import a character](docs/production.md) · [Capture a new identity](docs/canonical.md) · [Replay a recorded performance](docs/replay.md) · [Measurements and limits](docs/production-results.md) · [Pipeline audit](docs/production-audit.md)
+
+Already have a character bundle? Run `python studio_character.py stage runs/actor --output runs/actor.studio.html` and open the result locally. The [CPU replay example](examples/replay_take.py) renders a saved take through a calibrated camera alongside a synchronized recording. You can test playback without any human assets using `python -m unittest test_runtime` with NumPy and Node installed.
 
 The original model and benchmark entry points below are unchanged. Keep character files private. The MIT code license does not extend to learned weights, captured likenesses or body assets.
 

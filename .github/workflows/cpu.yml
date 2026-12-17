@@ -23,8 +23,12 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Check the published model and reconstruction receipts
         run: python -m unittest test_studio
-      - run: python -m pip install -r requirements.txt scipy==1.14.1 opencv-python-headless==4.10.0.84
+      - run: python -m pip install -r requirements-replay.txt scipy==1.14.1 Pillow==10.4.0
       - run: python -m unittest test_held_orientation_relief_v001 test_studio_cameras
+      - name: Check character capture, motion, facial controls and CPU replay
+        run: >-
+          python -m unittest test_capture test_face_performance test_motion test_runtime
+          test_studio_expression test_studio_native test_cpu_replay
       - run: |
           mkdir -p outputs
           python -m experiments.held_orientation_relief_v001 --output outputs/held-relief.json

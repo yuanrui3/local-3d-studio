@@ -94,6 +94,8 @@ python studio_character.py motion runs/actor --clips scene.json \
 
 A clip JSON maps an action name to `fps`, `duration` and an array of frames. Use a valid identifier as the name, uniformly spaced samples, and duration equal to (frame count − 1) / fps. Supply `rotation` as 55 × 3 axis-angle vectors in radians and `translation` as a three-vector in metres. Unwrap rotation vectors before interpolation. Repeat the first key at the end for a seamless loop. The stage cross-fades between actions over 320 ms. A host can drive nonlooping takes explicitly with `pose`.
 
+Add a `face` dictionary to each frame for synchronized expression playback. The [replay guide](replay.md) covers clip timing, manual overrides, camera registration and source comparisons. The NumPy and JavaScript runtimes work independently of the optional CPU rasterizer.
+
 ### Engine contract
 
 | Property | Runtime v1 convention |

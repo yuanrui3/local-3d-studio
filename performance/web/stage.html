@@ -44,6 +44,7 @@
     </section>
     <section>
       <div class="pair"><h2>Expression</h2><button class="clear" id="clear">Reset</button></div>
+      <label id="recording" class="pair" style="display:none">Follow clip face<input type="checkbox" id="followFace" checked></label>
       <div class="presets"><button data-face="neutral">Neutral</button><button class="selected" data-face="warm">Smile</button><button data-face="intent">Focus</button><button data-face="surprise">Surprise</button></div>
       <div id="dials"></div>
     </section>
@@ -66,7 +67,7 @@
 <dialog id="rights"><h2>Source &amp; rights</h2><div id="attribution"></div><button id="close">Close</button></dialog>
 <script>/*STUDIO_RUNTIME*/</script>
 <script>/*STUDIO_RENDERER*/</script>
-<script>const embeddedCharacter = /*STUDIO_BUNDLE*/;</script>
+<script>const embeddedCharacter = /*STUDIO_BUNDLE*/, initialAction = /*STUDIO_ACTION*/;</script>
 <script>/*STUDIO_TRACK*/</script>
 <script>/*STUDIO_DIRECTOR*/</script>
 </body>

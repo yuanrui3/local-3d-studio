@@ -10,7 +10,7 @@ import numpy as np
 
 from performance.face import build_face
 from performance.lod import visibility_order
-from performance.runtime import Character, SCHEMA
+from performance.runtime import Character, SCHEMA, validate_face
 from studio import sha256_file
 from studio_native import verify_source
 
@@ -116,6 +116,8 @@ def remix(directory, output, motion, attribution):
             raise ValueError("Expect timed, uniformly sampled, named motion clips")
         for frame in keys:
             transforms(actor.joints, actor.parents, frame)
+            if "face" in frame:
+                validate_face(frame["face"], actor.meta["controls"])
             if "ball" in frame and (np.shape(frame["ball"]) != (3,) or not np.isfinite(frame["ball"]).all()):
                 raise ValueError("Invalid ball position")
             if not 0 <= frame.get("ballOpacity", 0.) <= 1:
@@ -197,10 +199,12 @@ def bundle(source, output, credit, layers=(), inputs=None, capture=None, influen
     return meta
 
 
-def stage(folder, dest, partner=None):
+def stage(folder, dest, partner=None, action="wave"):
     """Embed the same importable package so file:// playback requires no server."""
     def encode(directory):
-        Character.open(directory)
+        actor = Character.open(directory)
+        if directory == folder and (not action.isidentifier() or action not in actor.clips):
+            raise ValueError(f"Unknown initial action: {action}")
         return {name: base64.b64encode((directory / name).read_bytes()).decode("ascii")
                 for name in ("character.json", "character.bin", "motion.json")}
 
@@ -209,6 +213,7 @@ def stage(folder, dest, partner=None):
     data = [encode(folder)] + ([encode(partner)] if partner else [])
     html = html.replace("/*STUDIO_STYLE*/", (demo / "stage.css").read_text(encoding="utf8"))
     html = html.replace("/*STUDIO_BUNDLE*/", json.dumps(data))
+    html = html.replace("/*STUDIO_ACTION*/", json.dumps(action))
     for name in ("runtime", "renderer", "track", "director"):
         html = html.replace(f"/*STUDIO_{name.upper()}*/", (demo / f"{name}.js").read_text(encoding="utf8"))
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -234,6 +239,7 @@ def main():
     web = commands.add_parser("stage")
     web.add_argument("bundle", type=Path)
     web.add_argument("--partner", type=Path, help="Embed a separate second character")
+    web.add_argument("--action", default="wave", help="Initial clip name, including imported takes")
     web.add_argument("--output", type=Path, required=True)
     check = commands.add_parser("verify")
     check.add_argument("bundle", type=Path)
@@ -245,7 +251,7 @@ def main():
     elif args.command == "motion":
         remix(args.bundle, args.output, args.clips, args.credit)
     elif args.command == "stage":
-        stage(args.bundle, args.output, args.partner)
+        stage(args.bundle, args.output, args.partner, args.action)
     else:
         character = Character.open(args.bundle)
         if args.expected_id is not None and args.expected_id != character.meta["character_id"]:

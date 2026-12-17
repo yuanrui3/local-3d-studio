@@ -31,6 +31,11 @@ class StudioCharacter {
   constructor(meta, data, clips) {
     this.meta = meta;
     this.clips = clips;
+    for (const clip of Object.values(clips)) {
+      for (const key of clip.frames) {
+        if (Object.hasOwn(key,"face")) StudioCharacter.validateFace(key.face, meta.controls);
+      }
+    }
     this.arrays = {};
     const types = {f32: Float32Array, u32: Uint32Array, u8: Uint8Array};
     for (const [key, desc] of Object.entries(meta.arrays)) {
@@ -44,11 +49,21 @@ class StudioCharacter {
         !meta.joints.every(joint => StudioCharacter.vector(joint, 3))) throw Error("Invalid joints");
   }
 
+  static validateFace(face, controls) {
+    if (face === null || typeof face !== "object" || Array.isArray(face))
+      throw Error("Expected named expression controls");
+    for (const [key, amount] of Object.entries(face)) {
+      if (!controls.includes(key) || !Number.isFinite(amount) || amount < 0 || amount > 1)
+        throw Error("Invalid expression: " + key);
+    }
+  }
+
   pose(action, seconds) {
     const clip = this.clips[action];
     if (typeof action !== "string" || !Object.hasOwn(this.clips, action) || !Number.isFinite(seconds))
       throw Error("Unknown action or invalid time");
-    const phase = ((seconds % clip.duration + clip.duration) % clip.duration) * clip.fps;
+    const elapsed = seconds % clip.duration;
+    const phase = (elapsed < 0 ? elapsed + clip.duration : elapsed) * clip.fps;
     const index = Math.min(Math.floor(phase), clip.frames.length-2);
     const a = clip.frames[index], b = clip.frames[index+1];
     return StudioCharacter.blend(a, b, phase-index);
@@ -57,7 +72,13 @@ class StudioCharacter {
   static blend(a, b, weight) {
     const mix = (x, y) => x + (y-x)*weight;
     const vector = (v, w) => v.map((x, i) => mix(x, w[i]));
+    let face;
+    if (a.face || b.face) {
+      const keys = new Set([...Object.keys(a.face ?? {}), ...Object.keys(b.face ?? {})]);
+      face = Object.fromEntries([...keys].sort().map(k => [k,mix(a.face?.[k] ?? 0,b.face?.[k] ?? 0)]));
+    }
     return {
+      ...(face ? {face} : {}),
       rotation: a.rotation.map((r,i) => vector(r,b.rotation[i])),
       translation: vector(a.translation,b.translation),
       ball: a.ball && b.ball ? vector(a.ball,b.ball) : (a.ball || b.ball),
@@ -113,7 +134,7 @@ class StudioCharacter {
     return {matrices, joints:world};
   }
 
-  sample(action="idle", seconds=0, face={}, options={}) {
+  sample(action="idle", seconds=0, face=null, options={}) {
     if (options.pose != null && options.matrices != null) throw Error("Supply pose or matrices, not both");
     const lod = options.lod ?? "full";
     if (typeof lod !== "string" || !Object.hasOwn(this.meta.levels, lod))
@@ -134,16 +155,14 @@ class StudioCharacter {
       frame = this.transforms(pose);
     }
     const fields = this.arrays;
-    if (face === null) face = {};
-    if (typeof face !== "object" || Array.isArray(face)) throw Error("Expected named expression controls");
+    if (face === null) face = pose && Object.hasOwn(pose,"face") ? pose.face : {};
+    StudioCharacter.validateFace(face, this.meta.controls);
     // Rest arrays are immutable. Only allocate scratch data for active expression channels.
-    const keys = Object.keys(face);
+    const keys = Object.keys(face).sort();
     const xyz = keys.length ? fields.xyz.slice() : fields.xyz;
     const rgb = keys.length ? fields.rgb.slice() : fields.rgb;
     for (const key of keys) {
       const amount = face[key];
-      if (!this.meta.controls.includes(key) || !Number.isFinite(amount) || amount < 0 || amount > 1)
-        throw Error("Invalid expression: " + key);
       const ids = fields[key+".ids"], dx = fields[key+".xyz"], color = fields[key+".rgb"];
       if (amount === 0) continue;
       for (let i=0; i<ids.length; i++) {
