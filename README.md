@@ -6,6 +6,14 @@ Local 3D reconstruction from clothed photos. The current four-view human model i
 
 [Run the four-view model](docs/four-view-model.md) · [View the demo](#real-person-demo) · [Run the single-photo baseline](docs/photo-reconstruction.md) · [Contribute](CONTRIBUTING.md)
 
+## Reuse a character across scenes
+
+The **animatable export** saves the canonical field once. Direct the body and face independently and reuse the same character in Python or JavaScript. The offline stage supports voice and face tracks, camera orbit, contact previews and a second actor.
+
+[Import a character](docs/production.md) · [Capture a new identity](docs/canonical.md) · [Check the measurements and limits](docs/production-results.md) · [Read the audit](docs/production-audit.md)
+
+The original model and benchmark entry points below are unchanged. Keep character files private. The MIT code license does not extend to learned weights, captured likenesses or body assets.
+
 ## Use the current model
 
 From the checkout, `python studio.py model --current` shows the published checkpoint and whether your installed field builder matches it (`installed_matches_current`). This check needs Python and a connection to GitHub. The fit runs locally on a configured NVIDIA GPU. Use the paths to your prepared inputs and downloaded models in the example below.

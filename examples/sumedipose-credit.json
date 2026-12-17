@@ -1,0 +1,6 @@
+{
+  "name": "SUMediPose S11",
+  "attribution": "Chris-Mari Schreuder, Oloff Bergh, Lizé Steyn and Rensu P. Theart, Stellenbosch University. SUMediPose S11/A1/D1, aligned index 120. https://doi.org/10.7910/DVN/GRRROM",
+  "terms": "CC BY-NC-SA 4.0 for the source photographs and research adaptation. https://creativecommons.org/licenses/by-nc-sa/4.0/ • LHM++ noncommercial weights. SMPL-X and FLAME have separate usage terms.",
+  "modifications": "Segmented C1/C4/C5/C6, inferred a posed and a rest field, animated the estimated rig and added procedural facial controls. Actions are synthetic."
+}

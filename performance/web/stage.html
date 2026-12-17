@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance · Local 3D Studio</title>
+<style>/*STUDIO_STYLE*/</style>
+</head>
+<body>
+<header>
+  <h1><span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>Local 3D Studio <span class="slash">/</span> <span class="workspace">Performance</span></h1>
+  <div class="tools">
+    <button id="performance">Load performance</button>
+    <button id="credit">Source &amp; rights</button>
+  </div>
+</header>
+<main>
+  <div class="view">
+    <section id="stage" aria-label="3D performance stage">
+      <canvas id="ground"></canvas><canvas id="actor" aria-label="Drag to orbit, scroll to zoom"></canvas>
+      <canvas id="marks"></canvas>
+      <div class="title"><div id="name">Loading character…</div><span id="stats" aria-live="off"></span></div>
+      <div class="camera" role="group" aria-label="Framing">
+        <button data-view="body" class="selected">Full body</button><button data-view="chest">Portrait</button><button data-view="face">Face</button>
+      </div>
+      <div class="hints">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</div>
+      <button id="resetView" title="Return to the front camera">↺ &nbsp; Front</button>
+      <div id="error" hidden></div>
+    </section>
+    <section id="transport" aria-label="Playback">
+      <button id="play" aria-label="Pause"><span></span></button>
+      <div class="time"><span id="take">Wave</span><output id="clock">0.00 s</output></div>
+      <input type="range" id="time" aria-label="Time in clip" min="0" max="1" value="0.25" step="0.0001">
+      <select id="speed" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+    </section>
+  </div>
+  <aside>
+    <section>
+      <h2>Body motion</h2>
+      <div class="actions">
+        <button data-clip="idle">Stand</button><button data-clip="wave" class="selected">Wave</button>
+        <button data-clip="explain">Explain</button><button data-clip="kick">Pass ball</button>
+      </div>
+    </section>
+    <section>
+      <div class="pair"><h2>Expression</h2><button class="clear" id="clear">Reset</button></div>
+      <div class="presets"><button data-face="neutral">Neutral</button><button class="selected" data-face="warm">Smile</button><button data-face="intent">Focus</button><button data-face="surprise">Surprise</button></div>
+      <div id="dials"></div>
+    </section>
+    <section>
+      <h2>Scene</h2>
+      <label class="pair">Detail<select id="lod"><option value="preview">40k · Preview</option><option value="balanced" selected>80k · Balanced</option><option value="full">160k · Full</option></select></label>
+      <label class="pair">Show skeleton<input id="skeleton" type="checkbox"></label>
+      <label class="pair">Second actor<input id="partner" type="checkbox"></label>
+      <label class="pair">Exposure<select id="light"><option value="1">Captured</option><option value="1.32" selected>Brighten</option><option value="1.75">Brighten more</option></select></label>
+    </section>
+  </aside>
+</main>
+<dialog id="import">
+  <h2>Facial performance</h2>
+  <p>Choose a measured face track (JSON), a voice recording (WAV), or both. A recording alone drives a simple jaw preview. Files stay on this device.</p>
+  <input id="local" type="file" accept=".json,.wav" multiple aria-label="Face keys and voice recording">
+  <p id="trackStatus" role="status">Manual controls only</p>
+  <div class="pair"><button id="detach">Remove track</button><button id="done">Done</button></div>
+</dialog>
+<dialog id="rights"><h2>Source &amp; rights</h2><div id="attribution"></div><button id="close">Close</button></dialog>
+<script>/*STUDIO_RUNTIME*/</script>
+<script>/*STUDIO_RENDERER*/</script>
+<script>const embeddedCharacter = /*STUDIO_BUNDLE*/;</script>
+<script>/*STUDIO_TRACK*/</script>
+<script>/*STUDIO_DIRECTOR*/</script>
+</body>
+</html>

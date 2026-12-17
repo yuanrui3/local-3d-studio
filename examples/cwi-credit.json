@@ -1,0 +1,6 @@
+{
+  "name": "CWI · Cabin crew",
+  "attribution": "Ignacio Reimat, Evangelos Alexiou, Jack Jansen, Irene Viola, Shishir Subramanyam and Pablo Cesar, CWI. CWIPC-SXR 1.0.1, s3_flight_attendant, role 1 take 1, 494.6 ms. https://www.dis.cwi.nl/cwipc-sxr-dataset/downloads/",
+  "terms": "CC BY-NC-SA 4.0 for the source photographs and research adaptation. https://creativecommons.org/licenses/by-nc-sa/4.0/ • LHM++ noncommercial weights. SMPL-X and FLAME have separate usage terms.",
+  "modifications": "Segmented sub_1 through sub_4, estimated a posed and a rest field, animated the rig and added procedural facial controls. Actions are synthetic."
+}
